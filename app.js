@@ -20,4 +20,9 @@ app.route("/employees/:index").get((req, res) => {
   res.send(employee);
 });
 
+app.get("/employees/random", (req, res) => {
+  const randomIndex = Math.floor(Math.random() * employees.length);
+  res.send(employees[randomIndex]);
+});
+
 export default app;
